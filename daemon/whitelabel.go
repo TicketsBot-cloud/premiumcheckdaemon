@@ -12,13 +12,12 @@ import (
 func (d *Daemon) sweepWhitelabel(ctx context.Context) {
 	query := `SELECT "user_id" FROM whitelabel;`
 	rows, err := d.db.Whitelabel.Query(ctx, query)
-	defer rows.Close()
-
 	if err != nil {
 		sentry.Error(err)
 		d.Logger.Printf("error getting whitelabel users: %s", err.Error())
 		return
 	}
+	defer rows.Close()
 
 	for rows.Next() {
 		var userId uint64

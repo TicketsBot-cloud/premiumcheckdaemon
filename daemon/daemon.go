@@ -60,11 +60,9 @@ func (d *Daemon) Start() {
 	}
 	d.Logger.Printf("Daemon starting with delay %s", delayDuration.String())
 	for {
-		select {
-		case <-time.After(delayDuration): // TODO: Don't hardcode
-			d.Logger.Println("Starting run")
-			d.doOne()
-		}
+		time.Sleep(delayDuration)
+		d.Logger.Println("Starting run")
+		d.doOne()
 	}
 }
 

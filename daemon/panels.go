@@ -14,11 +14,11 @@ const freePanelLimit = 3
 func (d *Daemon) sweepPanels(ctx context.Context) {
 	query := `SELECT "guild_id", COUNT(*) FROM panels WHERE "force_disabled" = false GROUP BY guild_id HAVING COUNT(*) > $1;`
 	rows, err := d.db.Panel.Query(ctx, query, freePanelLimit)
-	defer rows.Close()
 	if err != nil {
 		sentry.Error(err)
 		return
 	}
+	defer rows.Close()
 
 	guilds := make(map[uint64]int)
 	for rows.Next() {
